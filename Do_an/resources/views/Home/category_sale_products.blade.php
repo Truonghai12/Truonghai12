@@ -1,0 +1,317 @@
+@extends('Home.layout')
+
+@section('content1')
+
+<section style="background-color: #eeeeee">
+   <div class="container py-2">
+
+    <div class="p-5 text-center bg-image"
+        style="
+        background-image: url('https://mdbcdn.b-cdn.net/img/new/slides/041.webp');
+        height: 400px;
+        "
+    >
+  <div class="mask" style="background-color: rgba(0, 0, 0, 0.4);">
+  <div class="d-flex justify-content-center align-items-center h-100">
+      <div class="text-white">
+      <h1 class="mb-3">Heading</h1>
+      <h4 class="mb-3">Các sản phẩm có ưu đãi lớn</h4>
+      <a data-mdb-ripple-init class="btn btn-outline-light btn-lg" href="#!" role="button"
+      >Call to action</a
+      >
+      </div>
+  </div>
+  </div>
+  </div>
+
+  <div class="row my-5">
+  <h2 class="text-center mb-5" >Các sản phẩm chính</h2>
+  <div class="col-3">
+      <aside>
+          @include('include.sidebar')
+      </aside>
+  </div>
+
+  <div class="col-9">         
+
+    <div class="container py-2">
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+          
+         @foreach ($sales as $sale)
+         <div class="col">
+          <div class="card rounded-7 shadow-0" style="height:530px; width:280px; background-color: white" >
+            <div class="d-flex p-2 pb-3">
+                <div class="me-auto p-2">
+                    @auth
+                @if ($sale->favorite)
+                  <a title="Bỏ thích" href="{{ route('product.favorite',$sale->id) }}"><i class="heartIcon fas fa-heart fa-lg" style="cursor: pointer"></i></a>  
+                  @else             
+                <a title="Thích" href="{{ route('product.favorite',$sale->id) }}">
+                  <i class="heartIcon far fa-heart fa-lg" style="cursor: pointer"></i>
+                </a>
+                @endif
+              @endauth
+              </div>
+            
+             
+                @if (Carbon\Carbon::parse($sale->created_at)->gte(Carbon\Carbon::now()->subDay(3)))
+                <div
+                class="bg-info rounded-circle mt-2 d-flex align-items-center justify-content-center shadow-1-strong me-1"
+                style="width: 37px; height: 25px;">
+                <p  class="text-white mb-0 small"><small>Mới</small></p>
+              </div>
+              @endif
+
+              @if ($sale->sale_price)
+                  <div
+                  class="bg-warning rounded-circle d-flex align-items-center justify-content-center mt-2 shadow-1-strong"
+                  style="width: 37px; height: 25px;">
+                  <p class="text-white mb-0 small"><small>-{{ round(abs(($sale->price - $sale->sale_price) / $sale->price * 100)) }}%</small></p>
+                </div>
+              @endif
+
+            
+            
+          </div>
+          <div class="text-center" style="width=226px; height=226px">
+            <a href="{{ route('productDetail', $sale->id) }}" class="bg-image hover-zoom">
+            <img src="{{ Storage::url($sale->image) }} " height="193px" width="230px"
+            class="img-top" alt="Laptop"   />
+          </a>
+          </div>
+              
+          <div class="card-body" style="max-height: 215px">
+            <div class=" justify-content-between mt-2" style="height: 38px">
+              <h5 class="text-center mb-0  text-truncate" title="{{ $sale->name }}" style="max-width:400px">{{ $sale->name }}</h5>
+
+            </div>
+            <div class="text-center mb-2">
+
+              <div class="ms-auto text-warning">
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>  
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <span class="text-dark ms-1" >(23)</span>
+            </div>
+          </div>
+          <div class="mt-2"></div>
+          <br>
+          <div class="text-center">
+              <div class="">
+                  <h5 class="text-dark mb-3">{{ number_format($sale->sale_price, 0 , ',' , '.') }} đ</h5>
+                <h6 class="text-muted mb-0"><del>{{ number_format($sale->price, 0 , ',' , '.') }} đ</del></h6>
+              </div>
+            </div>
+
+          </div>
+          @auth               
+                  <a href="{{ route('cart.add',$sale->id) }}" type="button" class="btn btn-dark btn-rounded mb-3 ms-3 me-3" data-mdb-ripple-init>Thêm vào giỏ</a>               
+              @else
+                  <a  href="#exampleModalToggle1" type="button" class="btn btn-dark btn-rounded mb-3 ms-3 me-3" data-mdb-ripple-init  data-mdb-modal-init>Thêm vào giỏ</a>
+
+                  <div class="modal fade" id="exampleModalToggle1" aria-hidden="true" aria-labelledby="exampleModalToggleLabel1" tabindex="-1">
+                    <div class="modal-dialog modal-dialog-top">
+                      <div class="modal-content">
+                        <div class="modal-header">
+                          <h5 class="modal-title text-center ms-2" id="exampleModalToggleLabel1">Vui lòng đăng nhập để thực hiện chức năng này</h5>
+                        </div>
+                        <div class="modal-body pb-0">
+                          <form class="p-2" action="{{ route('loginPost') }}" method="POST">
+                            @if (session('success'))
+                                  <div class="alert alert-success">{{ session('success') }}</div>
+                              @endif
+
+
+                              @if (Session::has('error'))
+                                  <div class="alert alert-danger">{{ session::get('error') }}</div>
+                              @endif
+                            @csrf
+                            <!-- Email input -->
+                            <div class="mb-4">
+                              <div data-mdb-input-init class="form-outline">
+                                <input type="email" value="{{ old('email') }}" name="email" class="form-control" />
+                                <label class="form-label" for="form1Example1">Địa chỉ Email</label>
+                              </div>
+                              @error('email')
+                                <div id="textExample1" class="form-text">
+                                  <div style="color: red; font-display: italic"> *{{ $message }}</div>
+                                </div>       
+                              @enderror
+                            </div>
+                            
+                            <!-- Password input -->
+                            <div class="mb-4">
+                              <div data-mdb-input-init class="form-outline">
+                                <input type="password" name="password" class="form-control" />
+                                <label class="form-label" for="form1Example2">Password</label>
+                              </div>
+                              @error('password')
+                                <div id="textExample1" class="form-text">
+                                  <div style="color: red; font-display: italic"> *{{ $message }}</div>
+                                </div>
+                              @enderror
+                            </div>
+            
+                            <!-- 2 column grid layout for inline styling -->
+                            <div class="row mb-4">
+                              <div class="col d-flex justify-content-center">
+                                <!-- Checkbox -->
+                                <div class="form-check">
+                                  <input class="form-check-input" type="checkbox" value="" id="form1Example3" checked />
+                                  <label class="form-check-label" for="form1Example3"> Remember me </label>
+                                </div>
+                              </div>
+                          
+                              <div class="col">
+                                <!-- Simple link -->
+                                <a href="{{ route('forgotPass') }}">Forgot password?</a>
+                              </div>
+                            </div>
+                          
+                            <!-- Submit button -->
+                            <div class="d-flex flex-column align-items-center">
+                              <button data-mdb-ripple-init type="submit" class="btn btn-primary btn-block">Sign in</button>
+                              <button type="button" class="btn btn-tertiary pt-3" data-mdb-ripple-init data-mdb-target="#exampleModalToggle22" data-mdb-modal-init data-mdb-dismiss="modal" data-mdb-ripple-init data-mdb-ripple-color="light">
+                                Đăng kí tại đây
+                              </button>
+                            </div>
+                           
+                          </form>
+                        </div>
+                        <div class="modal-footer">
+                          <button type="button" class="btn btn-secondary" data-mdb-ripple-init data-mdb-dismiss="modal">Close</button>      
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Second modal dialog -->
+                  <div class="modal fade" id="exampleModalToggle22" aria-hidden="true" aria-labelledby="exampleModalToggleLabel22" tabindex="-1">
+                    <div class="modal-dialog modal-dialog-top">
+                      <div class="modal-content">
+                        <div class="modal-header">
+                          <h5 class="modal-title" id="exampleModalToggleLabel22">Đăng kí</h5>
+                        </div>
+                        <div class="modal-body pb-0">
+
+                        <form action="{{ route('registrationPost') }}" method="POST" class="p-2">
+                          @csrf
+                          <div class=" mb-4">
+                            <div data-mdb-input-init class="form-outline ">
+                              <input type="text" value="{{ old('username') }}" name="username" class="form-control" />
+                              <label class="form-label">Username</label>
+                              
+                            </div>
+                              @error('username')
+                              <div id="textExample1" class="form-text">
+                                <div style="color: red; font-display: italic"> *{{ $message }}</div>
+                              </div>
+                              
+                            @enderror
+                          </div>
+                          <div class="mb-4">
+                            <div data-mdb-input-init class="form-outline">
+                              <input type="email" value="{{ old('email') }}" name="email" class="form-control" />
+                              <label class="form-label">Email</label>
+                            </div>
+                          @error('email')
+                                <div id="textExample1" class="form-text">
+                                  <div style="color: red; font-display: italic"> *{{ $message }}</div>
+                                </div>
+                              @enderror
+                                    
+                        </div>
+                      
+                        <div class="mb-4">
+                          <div data-mdb-input-init class="form-outline">
+                            <input type="password" name="password" class="form-control" />
+                            <label class="form-label">Mật khẩu</label>
+                          </div>
+                        @error('password')
+                              <div id="textExample1" class="form-text">
+                                <div style="color: red; font-display: italic"> *{{ $message }}</div>
+                              </div>
+                            @enderror
+                                  
+                      </div>
+      
+                      <div class="mb-4">
+                        <div data-mdb-input-init class="form-outline">
+                          <input type="password" name="password_confirmation" class="form-control" />
+                          <label class="form-label">Nhập lại mật khẩu</label>
+                        </div>
+                        @error('password_confirmation')
+                              <div id="textExample1" class="form-text">
+                                <div style="color: red; font-display: italic"> *{{ $message }}</div>
+                              </div>
+                            @enderror
+                                
+                      </div>
+
+                      <div class="form-check d-flex justify-content-center mb-4">
+                        <input class="form-check-input me-2" type="checkbox" value="" id="form2Example33" checked />
+                        <label class="form-check-label" for="form2Example33">
+                          I agree to sign up for terms and services
+                        </label>
+                      </div>
+
+                      <div class="text-center">
+                        <p class="mb-2">hoặc đăng kí bằng:</p>
+                        <button data-mdb-ripple-init type="button" class="btn btn-secondary btn-floating mx-1">
+                          <i class="fab fa-facebook-f"></i>
+                        </button>
+                    
+                        <button data-mdb-ripple-init type="button" class="btn btn-secondary btn-floating mx-1">
+                          <i class="fab fa-google"></i>
+                        </button>
+                    
+                        <button data-mdb-ripple-init type="button" class="btn btn-secondary btn-floating mx-1">
+                          <i class="fab fa-twitter"></i>
+                        </button>
+                    
+                        <button data-mdb-ripple-init type="button" class="btn btn-secondary btn-floating mx-1">
+                          <i class="fab fa-github"></i>
+                        </button>
+                  
+                     </div>
+                     <div class="d-flex flex-column align-items-center mt-3">
+                        <button data-mdb-ripple-init type="submit" class="btn btn-primary btn-block">Tạo tài khoản</button>
+                        <button type="button" class="btn btn-tertiary pt-3" data-mdb-ripple-init data-mdb-target="#exampleModalToggle1" data-mdb-modal-init data-mdb-dismiss="modal" data-mdb-ripple-init data-mdb-ripple-color="light">
+                          Quay lại đăng nhập
+                        </button>
+                      </div>
+                    </form>
+                    </div>
+                    <div class="modal-footer">
+                      <button type="button" class="btn btn-secondary" data-mdb-ripple-init data-mdb-dismiss="modal">Close</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            @endauth
+          
+        </div>
+      </div> 
+        @endforeach
+      
+      </div>
+    </div>
+    {{ $sales->links() }}
+    </div>
+  </div>
+
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    @if (Session::has('favorite-add'))
+        <script>
+          alertify.set('notifier','position', 'bottom-center');
+          alertify.notify('Đã thêm vào mục yêu thích', 2, function(){console.log('dismissed');});
+        </script>
+    @endif
+
+</div>       
+</section>
+
+@endsection
+

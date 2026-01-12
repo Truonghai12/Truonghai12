@@ -1,0 +1,1 @@
+<a href="{{ route('resetPass', $token) }}">Đặt lại mật khẩu</a>

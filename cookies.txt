@@ -1,0 +1,11 @@
+# HTTrack Website Copier Cookie File
+# This file format is compatible with Netscape cookies
+.shopee.vn	TRUE	/	FALSE	1999999999	SPC_R_T_ID	gThWEt0K5I14kWOAzeQm+tb+yU7G6JUN6rqfIZ/mk/lGNo+dgrainbnpSv0WU0rrophugwkhQyxxwS9xz9WIfOTSzdt3zwKQikjGC6kGcxY0Uj8TiollKLeiTlGAbk6O6JGdPF+Ssp9ctbEgR6uBVH3Kq4yTh5MFXnIhhGS00ic=
+.shopee.vn	TRUE	/	FALSE	1999999999	SPC_R_T_IV	OWxiRHVDajV0RXk3SXpscA==
+.shopee.vn	TRUE	/	FALSE	1999999999	SPC_T_ID	gThWEt0K5I14kWOAzeQm+tb+yU7G6JUN6rqfIZ/mk/lGNo+dgrainbnpSv0WU0rrophugwkhQyxxwS9xz9WIfOTSzdt3zwKQikjGC6kGcxY0Uj8TiollKLeiTlGAbk6O6JGdPF+Ssp9ctbEgR6uBVH3Kq4yTh5MFXnIhhGS00ic=
+.shopee.vn	TRUE	/	FALSE	1999999999	SPC_T_IV	OWxiRHVDajV0RXk3SXpscA==
+.shopee.vn	TRUE	/	FALSE	1999999999	SPC_SI	mnJdZQAAAABkSnlnM3BuWP0TfAAAAAAAR3N3ekVUdDY=
+shopee.vn	TRUE	/	FALSE	1999999999	SPC_SEC_SI	v1-U0ZrbXF5YjhiNWF5ZkZZYXRdIrc0fzd9a58AQYr9rlBB5lUqMhhBb6sQzPoHjAdv2MYA0zN4wcJrHjqxQF7/4nP2hIEXGOKVISScPHiAr9I=
+.shopee.vn	TRUE	/	FALSE	1999999999	SPC_F	LyNY80Y8vPeiKmRo42Bx56YSze5Nm8Sc
+.shopee.vn	TRUE	/	FALSE	1999999999	REC_T_ID	1a9b8cb0-8cdc-11ee-826e-de3cac4a6e51
+
